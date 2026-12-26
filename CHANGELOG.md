@@ -12,6 +12,14 @@ Releases before 0.9.0 were not numbered.
 - A chart of an older form opens as before and is written in form 8 at its next Save or Export, each of the owner's charts on its own; a draft, a Save waiting in the outbox and a look back at an old save read as they did.
 - Two lines drawn into one entry on two devices are merged as two records, where they used to collide as one entry changed twice; a save of form 8 on a chart still of form 7 is merged with it in form 8, and a page from before form 8 is asked to reload rather than save over one.
 
+## 0.44.0 — "In another page" (2026-12-26)
+
+- A chart can be shown in a page of another site: About has an Embed button with the code to paste, for the main chart or any other, opened at the picked entry if asked. Inside that page the chart is read-only for everybody, with its pictures, without the top bar, and its name in the corner opens its own page.
+- In another site's page the wheel scrolls that page, and Ctrl (⌘ on a Mac) with the wheel, or a pinch, zooms the chart. `theme=dark` or `theme=light` in the address matches the page around it.
+- The owner can keep a chart to its own site: a box under the chart's name in About. Another site's page then shows only a link to it.
+- In any frame of another site the page never signs in and never uses a session kept in the browser, so a page around it cannot lay its own buttons over the editor's.
+- A link to an entry of one of the other charts (`?c=` with `#entry=`) opens that entry once the chart has come.
+
 ## 0.43.0 — "Each its own page" (2026-12-26)
 
 - Each of the owner's other charts has a page of its own on the site, at c/<slug>/: a link to it shows that chart's name, description and a card with its logo, and opens the chart. Its chart.json is published beside it, as the main chart's is beside the site.
