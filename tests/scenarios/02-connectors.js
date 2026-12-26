@@ -9539,7 +9539,7 @@
         workingNodes.push(['pq3', 'K', 'pq2', null, null, null, {pos: [X + 400, Y + 300]}]);
       });
       rebuildChart(); await wait(80); nodeControlsOn('pq2');
-      /* …drawn and caught as a portrait's are: a thin strip on each side of a square standing clear of the dot. */
+      /* …drawn and caught as a portrait's are: a thin strip on each side touching the dot, apart at the corners. */
       const r = +document.querySelector('.node[data-id="pq2"] > circle.bio-ring').getAttribute('r');
       const pn = nodes.get('pq2'), mx = pn.x + pn.w / 2, my = pn.y + pn.h / 2;
       out.split = [...document.querySelectorAll('.node[data-id="pq2"] .split-port')].map(h => {
@@ -9547,7 +9547,7 @@
         const bw = +band.getAttribute('width'), bh = +band.getAttribute('height');
         const bx = +band.getAttribute('x'), by = +band.getAttribute('y');
         const gap = bw < bh ? Math.min(Math.abs(bx - mx), Math.abs(bx + bw - mx)) - r : Math.min(Math.abs(by - my), Math.abs(by + bh - my)) - r;
-        return band.tagName === 'rect' && hit.tagName === 'rect' && Math.min(bw, bh) <= 1 && gap >= 1;
+        return band.tagName === 'rect' && hit.tagName === 'rect' && Math.min(bw, bh) <= 1 && Math.abs(gap) < 0.01 && Math.max(bw, bh) < 2 * r;
       }).join();
       return out;
     });
@@ -9556,5 +9556,5 @@
     check('…a line drawn to the other border near it takes the nearest port open there, and its own border may still share it', out.ringPick === 1 && out.samePick === 0, JSON.stringify(out));
     check('…the corner grips are drawn over the tabs', out.gripsLast, JSON.stringify(out));
     check('…each border\'s port dots wear its colour, and grown they do not reach the next border\'s', out.dotInks === 'rgb(32, 36, 43)|rgb(42, 157, 143)' && out.apart, JSON.stringify(out));
-    check('a split\'s ports are a portrait\'s: thin strips on the sides of a square clear of its dot, caught along each side', out.split === 'true,true,true,true', JSON.stringify(out));
+    check('a split\'s ports are a portrait\'s: thin strips touching its dot, apart at the corners, caught along each side', out.split === 'true,true,true,true', JSON.stringify(out));
   });

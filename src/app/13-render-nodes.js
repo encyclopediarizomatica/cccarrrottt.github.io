@@ -441,12 +441,15 @@ function keepKeyFocus(attr, id){
   if(again && again !== document.activeElement) again.focus({preventScroll: true});
 }
 const PORT_CATCH_R = 6;
-const SPLIT_PORT_W = 0.6, SPLIT_PORT_GAP = 2;
-/* A side's strip as thin as a split's, on the same middle line. */
+const SPLIT_PORT_W = 0.6, SPLIT_PORT_CORNER = 1;
+/* A side's strip as thin as a split's, on the same middle line, short of
+   the corners so the four stand apart as a portrait's do. */
 function splitBand(band, side){
-  const show = Object.assign({}, band.show), across = side === 'top' || side === 'bottom' ? 'height' : 'width';
-  const at = across === 'height' ? 'y' : 'x';
+  const show = Object.assign({}, band.show), level = side === 'top' || side === 'bottom';
+  const across = level ? 'height' : 'width', along = level ? 'width' : 'height';
+  const at = level ? 'y' : 'x', from = level ? 'x' : 'y';
   show[at] += (show[across] - SPLIT_PORT_W) / 2; show[across] = SPLIT_PORT_W;
+  show[from] += SPLIT_PORT_CORNER; show[along] -= 2 * SPLIT_PORT_CORNER;
   return {show, hit: band.hit};
 }
 function litPortNear(g, side, ev, ring){
@@ -2019,9 +2022,9 @@ const drawOne = (n)=>{
     if(isSplit){
       const ports = el('g', {class:'node-handles split-ports'}, controls);
       const colour = portRingColor(n, 0) || (n.colors && n.colors[0]) || 'var(--ink)';
-      /* Thin strips a gap off the dot, as a portrait's stand off its ring. */
+      /* Thin strips touching the dot, as a portrait's touch its ring. */
       const dot = g.querySelector(':scope > circle.bio-ring');
-      const side0 = Math.max(n.w, n.h, dot ? 2 * +dot.getAttribute('r') : 0) + 2 * (SPLIT_PORT_GAP + SPLIT_PORT_W / 2);
+      const side0 = Math.max(n.w, n.h, dot ? 2 * +dot.getAttribute('r') : 0) + SPLIT_PORT_W;
       const box = {x: n.x + n.w/2 - side0/2, y: n.y + n.h/2 - side0/2, w: side0};
       PORT_SIDES.forEach(side=>{
         const band = splitBand(sideBandRect(box, side0, side, 0, BAND_HIT_DEFAULT), side);
