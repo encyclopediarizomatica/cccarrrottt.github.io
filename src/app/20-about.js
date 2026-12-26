@@ -3,9 +3,13 @@
    ------------------------------------------------------------------ */
 /* This page's version, shown in About; the log below, newest first, is the only
    record and also generates CHANGELOG.md. */
-const APP_VERSION = '0.44.0';
+const APP_VERSION = '0.45.0';
 const APP_NAME = 'Rizomatica API';
 const VERSION_LOG = [
+  {v:'0.45.0', date:'2026-12-26', title:'Lines of their own', notes:[
+'The chart\'s file is form 8: each line is a record of its own in connectors, from one entry to another with how it is drawn, rather than an entry naming its parent with its look kept apart in edgeStyles. A second line between the same two says again: 2, and an entry\'s word for its line is each line\'s label.',
+'A chart of an older form opens as before and is written in form 8 at its next Save or Export, each of the owner\'s charts on its own; a draft, a Save waiting in the outbox and a look back at an old save read as they did.',
+'Two lines drawn into one entry on two devices are merged as two records, where they used to collide as one entry changed twice; a save of form 8 on a chart still of form 7 is merged with it in form 8, and a page from before form 8 is asked to reload rather than save over one.']},
   {v:'0.44.0', date:'2026-12-26', title:'In another page', notes:[
 'A chart can be shown in a page of another site: About has an Embed button with the code to paste, for the main chart or any other, opened at the picked entry if asked. Inside that page the chart is read-only for everybody, with its pictures, without the top bar, and its name in the corner opens its own page.',
 'In another site\'s page the wheel scrolls that page, and Ctrl (\u2318 on a Mac) with the wheel, or a pinch, zooms the chart. `theme=dark` or `theme=light` in the address matches the page around it.',
@@ -1509,7 +1513,7 @@ function chartData(){
    the page holds: what Save sends and Export writes. */
 function chartFileOf(){
   const records = fileNodes(workingNodes);
-  return {
+  return connectorsLifted({
     $schema: SITE_BASE + '/chart.schema.json',
     format: DATA_FORMAT,
     nodes: records.filter(r=> r.shape !== 'split'),
@@ -1517,7 +1521,7 @@ function chartFileOf(){
     splits: records.filter(r=> r.shape === 'split').map(splitRecordOf),
     edgeStyles: EDGE_STYLES.map(fileEdgeStyle), stickers: fileStickers(STICKERS), media: fileMedia(MEDIA),
     comments: fileComments(COMMENTS), tagCats: fileTagCats(TAG_CATS), refs: fileRefs(REFS), settings: fileSettings(SETTINGS)
-  };
+  });
 }
 function chartFileText(){ return chartText(chartFileOf()); }
 /* Where the chart stands in a page: its one JSON script element. Written in
