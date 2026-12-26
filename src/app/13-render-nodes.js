@@ -441,15 +441,12 @@ function keepKeyFocus(attr, id){
   if(again && again !== document.activeElement) again.focus({preventScroll: true});
 }
 const PORT_CATCH_R = 6;
-const SPLIT_PORT_W = 0.6, SPLIT_PORT_CORNER = 1;
-/* A side's strip as thin as a split's, on the same middle line, short of
-   the corners so the four stand apart as a portrait's do. */
+const SPLIT_PORT_W = 0.6;
+/* A side's strip as thin as a split's, on the same middle line. */
 function splitBand(band, side){
   const show = Object.assign({}, band.show), level = side === 'top' || side === 'bottom';
-  const across = level ? 'height' : 'width', along = level ? 'width' : 'height';
-  const at = level ? 'y' : 'x', from = level ? 'x' : 'y';
+  const across = level ? 'height' : 'width', at = level ? 'y' : 'x';
   show[at] += (show[across] - SPLIT_PORT_W) / 2; show[across] = SPLIT_PORT_W;
-  show[from] += SPLIT_PORT_CORNER; show[along] -= 2 * SPLIT_PORT_CORNER;
   return {show, hit: band.hit};
 }
 function litPortNear(g, side, ev, ring){
